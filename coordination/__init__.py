@@ -209,8 +209,12 @@ class Final(Page):
     @staticmethod
     def vars_for_template(player):
         rounds = player.in_all_rounds()
+        total_points = sum(p.field_maybe_none('points') or 0 for p in rounds)
+        rate = player.session.config['real_world_currency_per_point']
         return dict(
-            total_points=sum(p.field_maybe_none('points') or 0 for p in rounds),
+            bonus=f'{total_points * rate:.2f}',
+            rate=f'{rate:.2f}',
+            total_points=total_points,
             coordinated=player.session.config.get('coordination', True),
             n_unanswered=sum(1 for p in rounds if p.field_maybe_none('response') is None),
             code=player.session.config.get('completion_code', ''),
