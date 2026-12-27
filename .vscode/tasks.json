@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Deploy to server",
+      "type": "shell",
+      "command": "./deploy.sh",
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test with bots (all four sessions)",
+      "type": "shell",
+      "command": "source .venv/bin/activate && for c in coordination coordination_nosync coordination_feedback control; do otree test $c 8 || exit 1; done",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run locally",
+      "type": "shell",
+      "command": "source .venv/bin/activate && otree devserver",
+      "problemMatcher": []
+    }
+  ]
+}
