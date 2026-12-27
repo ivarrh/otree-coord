@@ -1,0 +1,20 @@
+{{ block title }}Situation {{ n }} of {{ total }}: your group{{ endblock }}
+
+{{ block global_styles }}
+<style>.otree-timer { display: none; }</style>
+{{ endblock }}
+
+{{ block content }}
+{{ if answered }}
+  {{ if n_others > 0 }}
+  <p style="font-size:1.3em"><b>{{ matches }} of the {{ n_others }} other member{{ if n_others > 1 }}s{{ endif }}</b>
+  gave the same answer as you.</p>
+  <p>Agreement with your answer: <b>{{ pct }}%</b>. You earned <b>{{ matches }} point{{ if matches != 1 }}s{{ endif }}</b> for this situation.</p>
+  {{ else }}
+  <p>None of the other members answered this situation in time, so there is nothing to compare with.</p>
+  {{ endif }}
+{{ else }}
+  <p>You did not answer this situation in time, so you earned no points for it.</p>
+{{ endif }}
+<p>{{ next_button }}</p>
+{{ endblock }}

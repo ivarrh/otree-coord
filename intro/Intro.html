@@ -1,0 +1,23 @@
+{{ block title }}Instructions{{ endblock }}
+{{ block content }}
+<p>You will read three rules and, for each one, six short situations.
+For every situation you decide whether the person <b>violated the rule</b>, answering Yes or No.</p>
+
+{{ if coordinated }}
+<p>You will be matched with <b>three other participants who are online at the same time</b>. All four of you
+read the same situations in the same order.</p>
+
+<p><b>Your bonus.</b> For every situation, you earn one point for each of the other three members of your group
+who gives the <b>same answer as you</b>.
+{{ if feedback }}After each situation, you will see how many of the others agreed with you.{{ else }}You will not see the others' answers while you play. At the end, you will see your total.{{ endif }}</p>
+
+<p>Please answer each situation within two minutes, keep this window open, and do not refresh the page:
+the other members of your group are waiting for you.</p>
+{{ else }}
+<p><b>Your bonus.</b> You earn points for every situation you answer. At the end, you will see your total.</p>
+
+<p>Please answer each situation within two minutes, and do not refresh the page.</p>
+{{ endif }}
+
+<p>{{ next_button }}</p>
+{{ endblock }}

@@ -1,0 +1,19 @@
+case_id,rule_id,scene,rule_text,condition,difficulty,scenario
+1,1,cars,"To avoid accidents, the local authority issued a rule: ""No cars are allowed inside the park""",core,easy,A person test-drives their new car through the park at noon.
+2,1,cars,"To avoid accidents, the local authority issued a rule: ""No cars are allowed inside the park""",off,easy,A person jogs through the park to get some daily exercise.
+3,1,cars,"To avoid accidents, the local authority issued a rule: ""No cars are allowed inside the park""",over,hard,An artist installs a race car in the park to honour local heroes.
+4,1,cars,"To avoid accidents, the local authority issued a rule: ""No cars are allowed inside the park""",over,hard,A landscaper parks a truck in the park to remove a tree.
+5,1,cars,"To avoid accidents, the local authority issued a rule: ""No cars are allowed inside the park""",under,hard,A person speeds through the park on their electric scooter.
+6,1,cars,"To avoid accidents, the local authority issued a rule: ""No cars are allowed inside the park""",under,hard,A motorcycle courier takes a shortcut through the park.
+7,2,shoes,"To keep her house clean, Mary announced: ""No one may wear shoes in the house""",core,easy,A guest wears stilettos and the carpets get pretty dirty.
+8,2,shoes,"To keep her house clean, Mary announced: ""No one may wear shoes in the house""",off,easy,A guest walks around barefoot and keeps the carpet clean.
+9,2,shoes,"To keep her house clean, Mary announced: ""No one may wear shoes in the house""",over,hard,A guest wears brand new shoes and keeps the floor clean.
+10,2,shoes,"To keep her house clean, Mary announced: ""No one may wear shoes in the house""",over,hard,A guest wears clean stilettos and keeps the carpet clean.
+11,2,shoes,"To keep her house clean, Mary announced: ""No one may wear shoes in the house""",under,hard,A guest walks around barefoot and dirties the carpets.
+12,2,shoes,"To keep her house clean, Mary announced: ""No one may wear shoes in the house""",under,hard,A guest walks in with muddy socks and dirties the carpet.
+13,3,deer,"To protect the deer population, parliament enacts a law: ""It is an offense to shoot deer""",core,easy,A man heads deep into the local forest and shoots a deer.
+14,3,deer,"To protect the deer population, parliament enacts a law: ""It is an offense to shoot deer""",off,easy,A man heads deep into the local forest and sees several deer.
+15,3,deer,"To protect the deer population, parliament enacts a law: ""It is an offense to shoot deer""",over,hard,A farmer shoots a deer to end its suffering after it was run over.
+16,3,deer,"To protect the deer population, parliament enacts a law: ""It is an offense to shoot deer""",over,hard,A hiker finds a dying deer and shoots it to relieve its pain.
+17,3,deer,"To protect the deer population, parliament enacts a law: ""It is an offense to shoot deer""",under,hard,A farmer sprays poison in his woodland to kill the local deer.
+18,3,deer,"To protect the deer population, parliament enacts a law: ""It is an offense to shoot deer""",under,hard,A man catches and kills a lone baby deer with a hunting knife.

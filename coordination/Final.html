@@ -1,0 +1,15 @@
+{{ block title }}Thank you{{ endblock }}
+{{ block content }}
+{{ if coordinated }}
+<p>You earned <b>{{ total_points }} points</b> by giving the same answers as the other members of your group.</p>
+{{ else }}
+<p>You earned <b>{{ total_points }} points</b> for your answers.</p>
+{{ endif }}
+{{ if n_unanswered > 0 }}
+<p>You did not answer {{ n_unanswered }} situation(s) in time; these earned no points.</p>
+{{ endif }}
+{{ if code }}
+<p>Your completion code is: <b>{{ code }}</b></p>
+{{ endif }}
+<p>You can now close this window.</p>
+{{ endblock }}
