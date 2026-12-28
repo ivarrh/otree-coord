@@ -8,6 +8,8 @@ class PlayerBot(Bot):
 
     def play_round(self):
         r = self.round_number
+        if r > 1 and (r - 1) % 6 == 0:       # first case of the 2nd and 3rd rule
+            yield RuleBreak
         coordinated = self.session.config.get('coordination', True)
         quiet = self.player.id_in_group == (4 if coordinated else 2)
         if r == 5 and quiet:

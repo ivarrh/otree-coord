@@ -1,0 +1,11 @@
+{{ block title }}Great!{{ endblock }}
+
+{{ block global_styles }}
+<style>.otree-timer { display: none; }</style>
+{{ endblock }}
+
+{{ block content }}
+<p style="font-size:1.3em">You have finished rule {{ done }} of {{ n_rules }}.</p>
+<p>Now we go on to the next rule. Take a moment if you need it, then continue.</p>
+<p>{{ next_button }}</p>
+{{ endblock }}

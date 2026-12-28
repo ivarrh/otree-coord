@@ -140,6 +140,23 @@ class GroupingWaitPage(WaitPage):
                 set_case(p.in_round(rnd), order[rnd - 1])
 
 
+class RuleBreak(Page):
+    """Shown before the first case of the 2nd and 3rd rule."""
+    timeout_seconds = 45        # moves on by itself, so nobody holds up their group for long
+
+    @staticmethod
+    def is_displayed(player):
+        return player.round_number > 1 and player.rule_id != player.in_round(player.round_number - 1).rule_id
+
+    @staticmethod
+    def vars_for_template(player):
+        seen = []
+        for q in player.in_previous_rounds():
+            if q.rule_id not in seen:
+                seen.append(q.rule_id)
+        return dict(done=len(seen), n_rules=len(RULE_IDS))
+
+
 class Decision(Page):
     form_model = 'player'
     form_fields = ['response', 'rt_ms']
@@ -233,4 +250,4 @@ class Final(Page):
         )
 
 
-page_sequence = [GroupingWaitPage, Decision, RoundWaitPage, Feedback, Final]
+page_sequence = [GroupingWaitPage, RuleBreak, Decision, RoundWaitPage, Feedback, Final]
