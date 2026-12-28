@@ -1,0 +1,22 @@
+{{ extends "otree/WaitPage.html" }}
+{{ block title }}{{ if finish_wait }}You have answered all the situations{{ else }}{{ title_text }}{{ endif }}{{ endblock }}
+{{ block content }}
+{{ if finish_wait }}
+<p>Thank you! Your bonus depends on the answers of the other members of your group, so we can only
+calculate it once all of them have finished.</p>
+<p><b>You can either:</b></p>
+<ul>
+<li><b>stay on this page</b>. It will show your bonus automatically as soon as everyone has finished; or</li>
+<li><b>return to Prolific now</b> with the button below. It opens in a new tab, so you can keep this page open.
+Your bonus will be paid to you through Prolific either way.</li>
+</ul>
+<p style="margin:20px 0">
+<a class="btn btn-dark" href="https://app.prolific.com/submissions/complete?cc={{ code }}" target="_blank" rel="noopener">Return to Prolific</a>
+</p>
+{{ else }}
+<p class="otree-wait-page__body">{{ body_text }}</p>
+{{ endif }}
+<div class="progress">
+    <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar"></div>
+</div>
+{{ endblock }}

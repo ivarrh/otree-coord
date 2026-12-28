@@ -12,7 +12,7 @@ SESSION_CONFIGS = [
         sync_rounds=True,         # True: everyone waits for their group after each case (live feel).
                                   # False: people go at their own pace; matches are computed at the end.
         decision_timeout=60,     # seconds per case; on timeout the case counts as unanswered
-        completion_code='CHANGE_ME',   # Prolific completion code shown on the last page
+        completion_code='C1I4NBNS',   # Prolific completion code shown on the last page
     ),
     dict(
         name='coordination_nosync',
@@ -22,7 +22,7 @@ SESSION_CONFIGS = [
         coordination=True,
         sync_rounds=False,
         decision_timeout=60,
-        completion_code='CHANGE_ME',
+        completion_code='C1I4NBNS',
     ),
     dict(
         name='coordination_feedback',
@@ -34,7 +34,7 @@ SESSION_CONFIGS = [
         sync_rounds=True,         # feedback needs everyone's answer, so rounds are always in lockstep
         decision_timeout=60,
         feedback_timeout=20,      # seconds before the feedback page moves on by itself
-        completion_code='CHANGE_ME',
+        completion_code='C1I4NBNS',
     ),
     dict(
         name='control',

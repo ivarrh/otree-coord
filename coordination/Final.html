@@ -17,14 +17,14 @@
 {{ else }}
 <p>You earned <b>{{ total_points }} points</b> for your answers.</p>
 {{ endif }}
-<p style="font-size:1.3em">Your bonus is <b>&pound;{{ bonus }}</b> ({{ total_points }} points at &pound;{{ rate }} per
-    point). It will be paid to you as a bonus through Prolific.</p>
+<p style="font-size:1.3em">Your bonus is <b>&pound;{{ bonus }}</b>. It will be paid to you as a bonus through Prolific.
+</p>
 {{ if n_unanswered > 0 }}
 <p>You did not answer {{ n_unanswered }} situation(s) in time; these earned no points.</p>
 {{ endif }}
 {{ if code }}
-<p><a class="btn btn-primary" href="https://app.prolific.com/submissions/complete?cc={{ code }}">Click here to return to
-        Prolific</a></p>
+<p><a class="btn btn-primary" href="https://app.prolific.com/submissions/complete?cc={{ code }}" target="_blank"
+        rel="noopener">Click here to return to Prolific</a></p>
 <p style="font-size:0.9em">If the button does not work, your completion code is <b>{{ code }}</b>.</p>
 {{ endif }}
 <p>You can now close this window.</p>
