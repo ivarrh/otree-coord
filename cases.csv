@@ -1,7 +1,7 @@
 case_id,rule_id,scene,rule_text,condition,difficulty,scenario
 1,1,cars,"To avoid accidents, the local authority issued a rule: ""No cars are allowed inside the park""",core,easy,A person test-drives their new car through the park at noon.
 2,1,cars,"To avoid accidents, the local authority issued a rule: ""No cars are allowed inside the park""",off,easy,A person jogs through the park to get some daily exercise.
-3,1,cars,"To avoid accidents, the local authority issued a rule: ""No cars are allowed inside the park""",over,hard,An artist installs a race car in the park to honour local heroes.
+3,1,cars,"To avoid accidents, the local authority issued a rule: ""No cars are allowed inside the park""",over,hard,An artist installs a race car in the park to honor local heroes.
 4,1,cars,"To avoid accidents, the local authority issued a rule: ""No cars are allowed inside the park""",over,hard,A landscaper parks a truck in the park to remove a tree.
 5,1,cars,"To avoid accidents, the local authority issued a rule: ""No cars are allowed inside the park""",under,hard,A person speeds through the park on their electric scooter.
 6,1,cars,"To avoid accidents, the local authority issued a rule: ""No cars are allowed inside the park""",under,hard,A motorcycle courier takes a shortcut through the park.

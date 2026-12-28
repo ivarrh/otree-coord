@@ -44,7 +44,7 @@ SESSION_CONFIGS = [
         coordination=False,
         flat_points=2,            # points per answered case (coordination pays 0-3, mean about 2)
         decision_timeout=60,
-        completion_code='CHANGE_ME',
+        completion_code='C1I4NBNS',
     ),
 ]
 
