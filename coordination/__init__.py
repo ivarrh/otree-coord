@@ -185,11 +185,19 @@ class Decision(Page):
             player.points = player.session.config.get('flat_points', 2) if answered else 0
             player.payoff = player.points
 
-
 class RoundWaitPage(WaitPage):
     title_text = 'Please wait'
     body_text = 'Waiting for the other members of your group.'
+    template_name = 'coordination/RoundWaitPage.html'
 
+    @staticmethod
+    def vars_for_template(player):
+        cfg = player.session.config
+        return dict(
+            finish_wait=(player.round_number == C.NUM_ROUNDS
+                         and not cfg.get('sync_rounds', True) and not cfg.get('feedback', False)),
+            code=cfg.get('completion_code', ''),
+        )
     @staticmethod
     def is_displayed(player):
         if not player.session.config.get('coordination', True):
