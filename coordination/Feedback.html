@@ -7,9 +7,13 @@
 {{ block content }}
 {{ if answered }}
   {{ if n_others > 0 }}
-  <p style="font-size:1.3em"><b>{{ matches }} of the {{ n_others }} other member{{ if n_others > 1 }}s{{ endif }}</b>
-  gave the same answer as you.</p>
-  <p>Agreement with your answer: <b>{{ pct }}%</b>. You earned <b>{{ matches }} point{{ if matches != 1 }}s{{ endif }}</b> for this situation.</p>
+    {{ if unanimous }}
+    <p style="font-size:1.3em"><b>Your group agreed.</b> All of you gave the same answer.</p>
+    {{ else }}
+    <p style="font-size:1.3em"><b>Your group did not all agree.</b>
+    {{ matches }} of the {{ n_others }} other member{{ if n_others > 1 }}s{{ endif }} gave the same answer as you.</p>
+    {{ endif }}
+    <p>You earned <b>{{ points }} point{{ if points != 1 }}s{{ endif }}</b> for this situation.</p>
   {{ else }}
   <p>None of the other members answered this situation in time, so there is nothing to compare with.</p>
   {{ endif }}

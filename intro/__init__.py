@@ -39,7 +39,9 @@ class Intro(Page):
     @staticmethod
     def vars_for_template(player):
         return dict(coordinated=player.session.config.get('coordination', True),
-                    feedback=player.session.config.get('feedback', False))
+                    feedback=player.session.config.get('feedback', False),
+                    unanimous=player.session.config.get('payoff_rule', 'unanimous') == 'unanimous',
+                    unanimity_points=player.session.config.get('unanimity_points', 3))
 
 
 page_sequence = [Consent, Intro]

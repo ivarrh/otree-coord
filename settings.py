@@ -11,7 +11,7 @@ SESSION_CONFIGS = [
         coordination=True,
         sync_rounds=True,         # True: everyone waits for their group after each case (live feel).
                                   # False: people go at their own pace; matches are computed at the end.
-        decision_timeout=120,     # seconds per case; on timeout the case counts as unanswered
+        decision_timeout=60,     # seconds per case; on timeout the case counts as unanswered
         completion_code='CHANGE_ME',   # Prolific completion code shown on the last page
     ),
     dict(
@@ -21,7 +21,7 @@ SESSION_CONFIGS = [
         num_demo_participants=4,
         coordination=True,
         sync_rounds=False,
-        decision_timeout=120,
+        decision_timeout=60,
         completion_code='CHANGE_ME',
     ),
     dict(
@@ -32,7 +32,7 @@ SESSION_CONFIGS = [
         coordination=True,
         feedback=True,            # after each case: how many of the other members gave the same answer
         sync_rounds=True,         # feedback needs everyone's answer, so rounds are always in lockstep
-        decision_timeout=120,
+        decision_timeout=60,
         feedback_timeout=20,      # seconds before the feedback page moves on by itself
         completion_code='CHANGE_ME',
     ),
@@ -43,13 +43,15 @@ SESSION_CONFIGS = [
         num_demo_participants=4,
         coordination=False,
         flat_points=2,            # points per answered case (coordination pays 0-3, mean about 2)
-        decision_timeout=120,
+        decision_timeout=60,
         completion_code='CHANGE_ME',
     ),
 ]
 
 SESSION_CONFIG_DEFAULTS = dict(
-    real_world_currency_per_point=0.03,   # EUR per matching answer (max 3 per case x 18 cases = 54 points)
+    real_world_currency_per_point=0.03,   # EUR per point (coordination: max 3 per case x 18 cases = 54 points)
+    payoff_rule='unanimous',              # 'unanimous' or 'matches' (one point per agreeing member)
+    unanimity_points=3,                   # points per case when the group is unanimous
     participation_fee=0.00,               # pay the base fee through Prolific, this is the bonus only
     doc='',
 )

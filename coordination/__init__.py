@@ -49,6 +49,7 @@ class Player(BasePlayer):
     rt_ms = models.IntegerField(blank=True)    # ms from page load to click (browser clock)
     timed_out = models.BooleanField(initial=False)
     matches = models.IntegerField()            # how many of the other answering members gave the same answer (coordination only)
+    unanimous = models.BooleanField()          # everyone who answered gave the same answer (at least 2 answered)
     points = models.IntegerField()             # points earned for this case
     n_others_answered = models.IntegerField()
 
@@ -93,15 +94,24 @@ def make_order():
 
 
 def compute_round(group):
-    """Points for one case = number of the other group members who gave the same answer."""
+    """Points for one case. Default rule ('unanimous'): the same number of points for every member who
+    answered if everyone who answered gave the same answer (at least two answered), otherwise 0.
+    A member who times out earns 0 and does not stop the others from agreeing."""
+    cfg = group.session.config
     players = group.get_players()
     answers = {p.id_in_group: p.field_maybe_none('response') for p in players}   # None = no answer
+    given = [a for a in answers.values() if a is not None]
+    all_agree = len(given) >= 2 and len(set(given)) == 1
     for p in players:
         mine = answers[p.id_in_group]
         others = [a for pid, a in answers.items() if pid != p.id_in_group and a is not None]
         p.n_others_answered = len(others)
         p.matches = 0 if mine is None else sum(1 for a in others if a == mine)
-        p.points = p.matches
+        p.unanimous = bool(all_agree and mine is not None)
+        if cfg.get('payoff_rule', 'unanimous') == 'unanimous':
+            p.points = cfg.get('unanimity_points', 3) if p.unanimous else 0
+        else:
+            p.points = p.matches
         p.payoff = p.points
 
 
@@ -194,6 +204,8 @@ class Feedback(Page):
         return dict(
             answered=player.field_maybe_none('response') is not None,
             matches=matches,
+            unanimous=bool(player.field_maybe_none('unanimous')),
+            points=player.field_maybe_none('points') or 0,
             n_others=n_others,
             pct=round(100 * matches / n_others) if n_others else 0,
             n=player.round_number,
