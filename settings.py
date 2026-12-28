@@ -40,7 +40,7 @@ SESSION_CONFIGS = [
         name='control',
         display_name='Control: same cases, flat pay, alone (no waiting)',
         app_sequence=['intro', 'coordination'],
-        num_demo_participants=2,
+        num_demo_participants=4,
         coordination=False,
         flat_points=2,            # points per answered case (coordination pays 0-3, mean about 2)
         decision_timeout=120,
@@ -63,7 +63,10 @@ USE_POINTS = True
 POINTS_CUSTOM_NAME = 'points'
 
 ROOMS = [
-    dict(name='prolific', display_name='Prolific link (add ?participant_label={{%PROLIFIC_PID%}})'),
+    dict(name='coord', display_name='Coordination'),
+    dict(name='coord_fb', display_name='Coordination + feedback'),
+    dict(name='coord_own', display_name='Coordination, own pace'),
+    dict(name='control', display_name='Control'),
 ]
 
 ADMIN_USERNAME = 'admin'
