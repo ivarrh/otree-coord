@@ -1,4 +1,16 @@
+{{ extends "global/Page.html" }}
 {{ block title }}Thank you{{ endblock }}
+
+{{ block styles }}
+<style>
+    .otree-body {
+        width: 100%;
+        max-width: 900px;
+        margin-top: 40px;
+    }
+</style>
+{{ endblock }}
+
 {{ block content }}
 {{ if coordinated }}
 <p>You earned <b>{{ total_points }} points</b> in the situations where your group gave the same answer.</p>

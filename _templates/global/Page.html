@@ -1,0 +1,95 @@
+{{ extends "otree/Page.html" }}
+
+{{ block global_styles }}
+<style>
+  /* Shared look for every page. Edit the values here. */
+  body {
+    background: #ffffff;
+    color: #222222;
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  .otree-body {
+    width: 100%;
+    max-width: 900px;
+    margin-top: 40px;
+  }
+
+  /* width of the text column */
+  .otree-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: left;
+    margin-bottom: 1.4rem;
+  }
+
+  .otree-body p {
+    text-align: left;
+    margin-bottom: 1rem;
+  }
+
+  /* use "justify" or "center" if you prefer */
+  .btn-primary {
+    background: #2b2b2b;
+    border-color: #2b2b2b;
+  }
+
+  /* the Next button */
+  .btn-primary:hover {
+    background: #000000;
+    border-color: #000000;
+  }
+
+  .otree-timer {
+    display: none;
+  }
+
+  /* hide the countdown */
+
+  /* Fade in when a page opens, fade out when someone clicks (times are in seconds) */
+  .otree-body {
+    animation: page-fade-in 0.35s ease-out;
+  }
+
+  .otree-body.fading-out {
+    opacity: 0;
+    transition: opacity 0.2s ease-in;
+  }
+
+  @keyframes page-fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+</style>
+{{ endblock }}
+
+{{ block global_scripts }}
+<script>
+  // Fade the page out for 0.25 s before sending the answer. Reaction times are taken at the click, so this does not change them.
+  document.addEventListener('DOMContentLoaded', function () {
+    var form = document.getElementById('form');
+    if (!form) return;
+    var busy = false;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      busy = true;
+      if (e.submitter && e.submitter.name) {          // keep which button was pressed (Yes / No)
+        var h = document.createElement('input');
+        h.type = 'hidden'; h.name = e.submitter.name; h.value = e.submitter.value;
+        form.appendChild(h);
+      }
+      var body = document.querySelector('.otree-body');
+      if (body) body.classList.add('fading-out');
+      setTimeout(function () { form.submit(); }, 250);
+    });
+  });
+</script>
+{{ endblock }}
