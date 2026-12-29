@@ -1,0 +1,24 @@
+{{ extends "otree/WaitPage.html" }}
+{{ block title }}{{ title_text }}{{ endblock }}
+{{ block content }}
+<p style="font-size:1.2em"><b>{{ here }} of {{ C.PLAYERS_PER_GROUP }} participants are here.</b>
+  We are waiting for {{ missing }} more.</p>
+<p class="otree-wait-page__body">{{ body_text }}</p>
+<script>
+  // refresh often so the count is current and we are counted as present
+  setTimeout(function () { window.location.href = window.location.pathname + '?reload=1'; }, 10000);
+</script>
+{{ if waiting_code }}
+<div id="exit-box" data-key="lobby_start_{{ pid_code }}" data-limit="{{ exit_ms }}"
+  style="display:none;border:2px solid #333;padding:12px 16px;margin:16px 0">
+  <p>You have been waiting for a while and no group has formed yet. You can leave now and you will
+    still be paid for your waiting time. If you leave, you cannot take part in this study.</p>
+  <p style="margin:0"><a class="btn btn-dark"
+      href="https://app.prolific.com/submissions/complete?cc={{ waiting_code }}">Leave and be paid for waiting</a></p>
+</div>
+<script src="{{ static 'lobby_exit.js' }}"></script>
+{{ endif }}
+<div class="progress">
+  <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar"></div>
+</div>
+{{ endblock }}

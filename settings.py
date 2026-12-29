@@ -35,6 +35,8 @@ SESSION_CONFIGS = [
         decision_timeout=60,
         feedback_timeout=8,      # seconds before the feedback page moves on by itself
         completion_code='C1I4NBNS',
+        waiting_code='C1Q671MP',   # the second Prolific completion code
+        exit_after_minutes=8,
     ),
     dict(
         name='control',

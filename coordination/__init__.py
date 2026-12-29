@@ -1,6 +1,7 @@
 from otree.api import *
 import csv
 import random
+import time
 from pathlib import Path
 
 doc = """
@@ -125,7 +126,29 @@ class GroupingWaitPage(WaitPage):
     group_by_arrival_time = True
     title_text = 'Please wait'
     body_text = ('We are waiting for three other participants to join you. This can take several minutes. '
-                 'Please keep this window open and do not refresh the page. The study starts by itself.')
+                 'Please keep this tab open and in front, and do not refresh the page. The study starts by itself. '
+                 'If you switch to another tab, you may be left out of your group.')
+    template_name = 'coordination/GroupingWaitPage.html'
+
+    @staticmethod
+    def vars_for_template(player):
+        cfg = player.session.config
+        me = player.participant
+        here = 0
+        for q in player.subsession.get_players():
+            pt = q.participant
+            if (pt._gbat_is_connected and not pt._gbat_tab_hidden and not pt._gbat_grouped
+                    and pt._index_in_pages == me._index_in_pages
+                    and pt._last_request_timestamp >= time.time() - 70):
+                here += 1
+        here = max(1, min(here, C.PLAYERS_PER_GROUP))
+        return dict(
+            here=here,
+            missing=C.PLAYERS_PER_GROUP - here,
+            waiting_code=cfg.get('waiting_code', ''),
+            exit_ms=int(cfg.get('exit_after_minutes', 8) * 60000),
+            pid_code=me.code,
+        )
 
     @staticmethod
     def is_displayed(player):
