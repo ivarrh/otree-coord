@@ -33,7 +33,7 @@ SESSION_CONFIGS = [
         feedback=True,            # after each case: how many of the other members gave the same answer
         sync_rounds=True,         # feedback needs everyone's answer, so rounds are always in lockstep
         decision_timeout=60,
-        feedback_timeout=20,      # seconds before the feedback page moves on by itself
+        feedback_timeout=8,      # seconds before the feedback page moves on by itself
         completion_code='C1I4NBNS',
     ),
     dict(

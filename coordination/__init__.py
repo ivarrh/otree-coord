@@ -226,7 +226,13 @@ class Feedback(Page):
     def vars_for_template(player):
         n_others = player.field_maybe_none('n_others_answered') or 0
         matches = player.field_maybe_none('matches') or 0
+        given = [q.field_maybe_none('response') for q in player.group.get_players()]
+        given = [a for a in given if a is not None]
+        top = max(given.count(0), given.count(1)) if given else 0
+        split = f'{round(100 * top / len(given))}:{round(100 * (len(given) - top) / len(given))}' if given else ''
+
         return dict(
+            split=split,
             answered=player.field_maybe_none('response') is not None,
             matches=matches,
             unanimous=bool(player.field_maybe_none('unanimous')),
