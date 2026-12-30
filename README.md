@@ -1,6 +1,8 @@
 # Coordination pilot in oTree (groups of 4, verdicts, no feedback)
 
-**Two session types.** `coordination`: four people who are online at the same time read the same 18 situations (3 rules x 6 cases) in the same order and say whether the person **violated the rule** (Yes/No). Each earns one point per other group member who gave the same answer to the same case (0 to 3 per case, 54 maximum). In `coordination` nothing is shown during the study; the total appears at the end.
+**Two session types.** `coordination`: four people who are online at the same time read the same 18 situations (3 rules x 6 cases) in the same order and say whether the person **violated the rule** (Yes/No). 
+
+Each earns one point per other group member who gave the same answer to the same case (0 to 3 per case, 54 maximum). In `coordination` nothing is shown during the study; the total appears at the end.
 
 `coordination_feedback`: the same, but after each case people see how many of the other members agreed with them (and the points earned). Rounds are always in lockstep.
 
